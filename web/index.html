@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inference Proof Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong data-t="brand"></strong></div>
+    <div class="top-actions"><span class="local"><i></i><span data-t="local"></span></span><div class="switch" role="group" data-label="language"><button id="en" type="button" lang="en">EN</button><button id="pt" type="button" lang="pt-BR">PT-BR</button></div></div>
+  </header>
+  <main class="workspace">
+    <section class="intro">
+      <div><p class="eyebrow" data-t="field"></p><h1 data-t="title"></h1><p class="lede" data-t="intro"></p></div>
+      <a class="quick-link" href="#guarantees"><span data-t="guaranteesTitle"></span><span aria-hidden="true">↘</span></a>
+    </section>
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="card controls">
+          <div class="card-head"><div><h2 data-t="newRun"></h2><p data-t="newRunNote"></p></div></div>
+          <form id="run-form">
+            <label for="model" data-t="model"></label><select id="model"></select>
+            <div class="options">
+              <div><label for="backend" data-t="backend"></label><select id="backend"></select></div>
+              <div><label for="budget" data-t="budget"></label><select id="budget"></select></div>
+            </div>
+            <p class="field-note" id="profile-note"></p>
+            <div class="prompt-label"><label for="prompt" data-t="prompt"></label><span id="character-count"></span></div>
+            <textarea id="prompt" rows="4" maxlength="1024" required spellcheck="false" data-placeholder="promptPlaceholder" aria-describedby="prompt-note"></textarea>
+            <p class="field-note" id="prompt-note" data-t="promptNote"></p>
+            <div class="examples" id="examples"></div>
+            <button type="submit" class="primary" id="run-button"><span data-t="run"></span><span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+        <section class="card output-card">
+          <div class="card-head"><h2 data-t="outputTitle"></h2><span id="state-chip" class="chip"></span></div>
+          <div id="output"></div>
+        </section>
+      </aside>
+      <section class="card inspector" aria-labelledby="inspector-title">
+        <div class="card-head inspector-head"><div><h2 id="inspector-title" data-t="execution"></h2><p id="run-line"></p></div><span id="clock" class="clock" aria-hidden="true"></span></div>
+        <div id="banner" role="status" hidden></div>
+        <nav class="tabs" aria-label="Execution" id="tabs">
+          <button type="button" data-tab="trace" data-t="traceTab"></button>
+          <button type="button" data-tab="proof" data-t="proofTab"></button>
+          <button type="button" data-tab="verify" data-t="verifyTab"></button>
+        </nav>
+        <section id="trace-panel" class="panel">
+          <div id="flow" class="flow" aria-label="Inference workflow"></div>
+          <div class="trace-toolbar"><button type="button" id="follow-trace"></button></div>
+          <div class="inspect-grid">
+            <ol id="stage-list" class="stage-list"></ol>
+            <div id="stage-detail" class="stage-detail"></div>
+          </div>
+        </section>
+        <section id="proof-panel" class="panel" hidden><div id="proof-data"></div></section>
+        <section id="verify-panel" class="panel" hidden>
+          <div id="verify-empty" class="empty-block" data-t="verifyEmpty"></div>
+          <form id="verify-form" hidden>
+            <div class="verify-heading"><h3 data-t="testClaim"></h3><p data-t="verifyNote"></p></div>
+            <label for="scenario" data-t="scenario"></label><select id="scenario"></select>
+            <label for="claim-value" id="value-label" hidden></label><textarea id="claim-value" rows="3" spellcheck="false" hidden></textarea>
+            <div class="verify-actions"><button type="submit" class="primary" id="verify-button"><span data-t="verify"></span><span aria-hidden="true">↗</span></button><p id="verify-hint"></p></div>
+          </form>
+          <div id="verdict" role="status"></div>
+        </section>
+      </section>
+    </div>
+    <section class="card lower" id="guarantees">
+      <div class="card-head"><div><h2 data-t="guaranteesTitle"></h2><p data-t="guaranteesIntro"></p></div></div>
+      <div class="coverage"><article><h3 data-t="covered"></h3><p id="coverage"></p></article><article><h3 data-t="limits"></h3><p data-t="limitsText"></p></article></div>
+    </section>
+    <section class="card lower" id="comparison">
+      <div class="card-head"><div><h2 data-t="comparison"></h2><p data-t="compareNote"></p></div></div>
+      <div id="compare-content"></div>
+    </section>
+    <footer><span data-t="footer"></span><div><a href="https://doi.org/10.48550/arXiv.2602.17452" target="_blank" rel="noreferrer">Jolt Atlas ↗</a><a href="https://doi.org/10.1145/3830454.3832622" target="_blank" rel="noreferrer">DeepProve ↗</a></div></footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
